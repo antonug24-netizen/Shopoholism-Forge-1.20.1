@@ -3,17 +3,52 @@ plugins {
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
+
 group = 'ru.anton.shopoholism'
-version = '1.0.0'
-base { archivesName = 'Shopoholism-1.20.1' }
+version = '1.0.1'
+
+base {
+    archivesName = 'Shopoholism-Forge-1.20.1'
+}
+
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
 minecraft {
     mappings channel: 'official', version: '1.20.1'
     runs {
-        client { workingDirectory project.file('run'); mods { shopoholism { source sourceSets.main } } }
-        server { workingDirectory project.file('run'); mods { shopoholism { source sourceSets.main } } }
+        client {
+            workingDirectory project.file('run')
+            mods { shopoholism { source sourceSets.main } }
+        }
+        server {
+            workingDirectory project.file('run')
+            mods { shopoholism { source sourceSets.main } }
+        }
     }
 }
-repositories { mavenCentral() }
-dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.2.0' }
-tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'shopoholism',
+            'Specification-Vendor': 'antonug24-netizen',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
